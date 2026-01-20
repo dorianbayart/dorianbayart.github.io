@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="robots" content="ALL">
+		<link rel="icon" href="/img/github-icon.png" sizes="any" type="image/png">
+
+		<title>{{ title }}</title>
+		{% if description %}<meta name="description" content="{{ description }}" />{% endif %}
+		{% if lang %}<meta name="content-language" content="{{ lang }}" />{% endif %}
+
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta http-equiv="Cache-control" content="public,max-age=3600">
+
+		<!-- Font Awesome CSS -->
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-awesome@4/css/font-awesome.min.css">
+		
+		<!-- AlpineJS -->
+		<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3/dist/cdn.min.js"></script>
+
+		<!-- Main Stylesheet (Compiled SCSS) -->
+		<link rel="stylesheet" type="text/css" href="/css/styles.css">
+
+	</head>
+	<body x-data>
+		{% include "nav.njk" %}
+
+		<div class="container">
+			{{ content | safe }}
+		</div>
+
+		{% include "footer.njk" %}
+
+		<!-- Google Analytics -->
+		<script>(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)})(window,document,'script','https://www.google-analytics.com/analytics.js','ga');ga('create', 'UA-76742146-1', 'auto'); ga('send', 'pageview');</script>
+		<!-- End of Google Analytics -->
+	</body>
+
+
+	<svg width="0" height="0">
+      <filter id="blur-and-scale" width="400%" height="400%" y="-100%" x="-100%">
+        <feGaussianBlur in="SourceGraphic" result="blurred" stdDeviation="12"></feGaussianBlur>
+        <feColorMatrix type="matrix" in="blurred" values="-1  0 0 0 1
+                                                           0 -1 0 0 1
+                                                           0 0 -1 0 1
+                                                           0 0  0 1 0"></feColorMatrix>
+        <feComposite in="SourceGraphic" operator="over"></feComposite>
+      </filter>
+    </svg>
+</html>

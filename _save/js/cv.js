@@ -22,15 +22,17 @@ $("#printButton").click(function(){
 });
 
 $(document).ready(function() {
+	let text;
+	fetch('/cv/cv_dbayart.json')
+		.then(response => response.json())
+		.then(json => {
+			text = $(readJson( json ));
+			$( '#json' ).hide();
+			$( '#json_ul' ).append( text );
+		});
 
-	const json = JSON.parse($('#json').text());
-
-		const text = $(readJson( json ));
-		$( '#json' ).hide();
-		$( '#json_ul' ).append( text );
-
-		// the different classes
-		// Basics
+			// the different classes
+			// Basics
 		$('.basics').before('<div class="grid-sizer"></div><div class="gutter-sizer"></div>').prepend( '<div class="panel-heading"><h3 class="panel-title"><i class="fa fa-user fa-fw fa-lg"></i>&nbsp;Basics</h3></div>' ).addClass('grid-item panel panel-info panel-heading');
 		$('.basics > *:not(.panel-heading):not(.panel-title)').addClass('panel-body');
 

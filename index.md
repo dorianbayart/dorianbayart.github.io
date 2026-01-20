@@ -1,8 +1,10 @@
 ---
 layout: homepage
-title: DorianBayart.github.io
-description: Dorian Bayart - Homepage of dorianbayart.github.io - A small website made from scratch to learn and discover new technologies, languages, libraries
 lang: en-US
+eleventyNavigation:
+  key: home
+  title: Home
+  order: 0
 sitemap:
   priority: 0.2
 ---

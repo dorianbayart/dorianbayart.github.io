@@ -1,0 +1,50 @@
+---
+layout: default
+title: About | dorianbayart.github.io
+description: My name is Dorian Bayart, I'm a Senior Software Engineer based in France. - I love coding side projects at odd hours, Web3 technologies and crafting games.
+author: Dorian Bayart
+page_title: About Me.
+subtitle: Senior Software Engineer - Coding, Web3 & Games
+metaImg: /assets/img/hero-image.png
+njk_description: My name is {{author}}, I'm a Senior Software Engineer based in France. - I love coding side projects at odd hours, Web3 technologies and crafting games.
+lang: en-US
+permalink: "/about/"
+---
+
+<!--<script async type="text/javascript" src="/js/homepage.js"></script>-->
+
+<section class="homepage_title">
+
+  <h1>{{ page_title }}</h1>
+  <h2>{{ njk_description | replace("{{author}}", author) }}</h2>
+  <h3>{{ subtitle }}</h3>
+
+</section>
+
+<section>
+  {{ njk_description | replace("{{author}}", author) }}
+</section>
+
+<section class="">
+  {{ content | safe }}
+</section>
+
+<section class="">
+
+    {% for page in site.pages %}
+    {{ page | safe }}
+    {% if not page.data.sitemap.exclude and page.data.title != "DorianBayart.github.io" and page.data.title != "Atom Feed" and page.url != "/assets/css/style.css" %}
+    <a href='{{ page.url }}' class="panel panel-default">
+      <div class="panel-heading">{{ page.data.title }}</div>
+      <div class="panel-body">{{ page.data.description }}</div>
+    </a>
+    {% endif %}
+  {% endfor %}
+
+
+  <ul class="">
+    {% for post in collections.posts %}
+      <li><span>{{ post.date | date_to_string }}</span>&nbsp;<i class="fa fa-angle-double-right fa-fw"></i>&nbsp;<a href="{{ post.url }}" title="{{ post.data.title }}">{{ post.data.title }}</a></li>
+    {% endfor %}
+  </ul>
+</section>

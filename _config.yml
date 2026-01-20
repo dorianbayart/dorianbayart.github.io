@@ -1,8 +1,0 @@
-name: dorianbayart.github.io
-author: Dorian Bayart
-markdown: kramdown
-permalink: /blog/:year/:month/:day/:title
-
-baseurl: https://dorianbayart.github.io
-
-exclude: [save]

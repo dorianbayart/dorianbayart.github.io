@@ -1,0 +1,33 @@
+{
+  "name": "dorianbayart.github.io",
+  "version": "1.0.0",
+  "main": "index.md",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "npm run build && concurrently \"npx @11ty/eleventy --watch\" \"browser-sync start --server _site --files _site/\"",
+    "watch": "npx @11ty/eleventy --serve --watch",
+    "build": "npx @11ty/eleventy"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dorianbayart/dorianbayart.github.io.git"
+  },
+  "keywords": [],
+  "author": {
+    "name": "Dorian Bayart",
+    "url": "https://dorianbayart.github.io/"
+  },
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/dorianbayart/dorianbayart.github.io/issues"
+  },
+  "homepage": "https://github.com/dorianbayart/dorianbayart.github.io#readme",
+  "dependencies": {
+    "@11ty/eleventy": "^3.1.2",
+    "@11ty/eleventy-navigation": "^1.0.5",
+    "browser-sync": "^3.0.4",
+    "concurrently": "^9.2.1",
+    "sass": "^1.95.0"
+  }
+}

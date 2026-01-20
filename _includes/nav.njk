@@ -1,0 +1,52 @@
+{# <nav class="navbar" x-data="{ open: false, dropdownOpen: false }" @click.away="open = false; dropdownOpen = false">
+  <div class="navbar-container">
+    <a class="navbar-brand" href="/"><i class="fa fa-hashtag fa-fw"></i>&nbsp;DorianBayart</a>
+    <button class="navbar-toggle" @click="open = !open" :class="{ 'open': open }" aria-label="Toggle navigation">
+      <span class="hamburger"></span>
+    </button>
+    <ul class="nav-links" :class="{ 'open': open }">
+      <li {% if page.url == '/' %}class='active'{% endif %}><a href="/"><i class="fa fa-home fa-fw"></i>&nbsp;Home</a></li>
+      <li {% if page.url == '/about/' %}class='active'{% endif %}><a href="/about"><i class="fa fa-user fa-fw"></i>&nbsp;About</a></li>
+      <li {% if page.url == '/projects/' %}class='active'{% endif %}><a href="/projects"><i class="fa fa-cube fa-fw"></i>&nbsp;Projects</a></li>
+      <li {% if page.url == '/photos/' %}class='active'{% endif %}><a href="/photos"><i class="fa fa-camera-retro fa-fw"></i>&nbsp;Photos</a></li>
+      <li {% if page.url == '/tumblr/' %}class='active'{% endif %}><a href="/tumblr"><i class="fa fa-tumblr fa-fw"></i>&nbsp;Tumblr</a></li>
+      <li class="dropdown{% if page.url == '/apps/tictactoe/' or page.url == '/apps/blockchain/' or page.url == '/apps/radioStreams/' %} active{% endif %}">
+        <div @mouseenter="dropdownOpen = true" @mouseleave="dropdownOpen = false">
+          <a href="#" @click="dropdownOpen = !dropdownOpen" class="dropdown-toggle"><i class="fa fa-puzzle-piece fa-fw"></i>&nbsp;Sandbox <i class="fa fa-chevron-down"></i></a>
+          <ul class="dropdown-menu" x-show="dropdownOpen">
+            <li><a href="/apps/radioStreams"><i class="fa fa-play-circle-o fa-fw"></i>&nbsp;Radio Streams</a></li>
+            <li><a href="/apps/blockchain"><i class="fa fa-btc fa-fw"></i>&nbsp;Blockchain</a></li>
+            <li><a href="/apps/tictactoe"><i class="fa fa-gamepad fa-fw"></i>&nbsp;Tic Tac Toe</a></li>
+          </ul>
+        </div>
+      </li>
+      <li {% if page.url == '/blog/' %}class='active'{% endif %}><a href="/blog"><i class="fa fa-rss fa-fw"></i>&nbsp;Blog</a></li>
+    </ul>
+  </div>
+</nav> #}
+
+
+{# {{ collections.all | eleventyNavigation | eleventyNavigationToHtml | safe }} #}
+
+
+<nav class="navbar">
+
+{% set navPages = collections.all | eleventyNavigation %}
+
+{% macro renderNavListItem(entry) -%}
+<li{% if entry.url == page.url %} class="active"{% endif %}>
+  <a href="{{ entry.url }}">{{ entry.title }}</a>
+{%- if entry.children.length -%}
+  <ul>
+    {%- for child in entry.children %}{{ renderNavListItem(child) }}{% endfor -%}
+  </ul>
+{%- endif -%}
+</li>
+{%- endmacro %}
+
+<ul>
+{%- for entry in navPages %}{{ renderNavListItem(entry) }}{%- endfor -%}
+</ul>
+
+</nav>
+

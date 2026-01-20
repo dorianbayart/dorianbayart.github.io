@@ -1,0 +1,30 @@
+
+:root {
+  --body-width: min(75em, 95dvw);
+
+  /* Theme */
+  --h: 115;
+  --s: 20%;
+  --l: 1%;
+  --a: 0.94;
+  --color-factor: 1;
+  --background: hsla(var(--h), var(--s), var(--l), var(--a)); // defines the default theme color (default to dark)
+  --background-lighter: hsla(from var(--background) h s calc(l + 9 * var(--color-factor)));
+  --main-color: hsl(from var(--background) calc(h - 80) calc(s - 15) calc(l + 69 * var(--color-factor)));
+  --primary: hsl(from var(--background) calc(h - 85) calc(s + 75 * var(--color-factor)) calc(l + 74 * var(--color-factor)));
+  --primary-lighter: hsl(from var(--primary) h s l / 0.75);
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --color-factor: -1;
+    --background: hsla(var(--h), calc(100% - var(--s)), calc(100% - var(--l)), var(--a)); // inverted from dark theme
+  }
+}
+
+@media print {
+  :root {
+    --color-factor: -1;
+    --background: hsl(var(--h), calc(100% - var(--s)), 100%);
+  }
+}

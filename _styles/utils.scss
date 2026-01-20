@@ -1,0 +1,7 @@
+.backlight {
+  filter: url(#blur-and-scale);
+}
+
+.invert {
+  filter: invert(0.85);
+}
