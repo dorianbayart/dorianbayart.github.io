@@ -1,0 +1,38 @@
+---
+layout: default.njk
+eleventyComputed:
+  title: 'Resume of {{ profile.name }}, {{ profile.role }}'
+bodyClass: cv
+---
+{% macro entry(job) %}<article>
+        <p class="years">{{ job.from }}–{{ job.to or "now" }}</p>
+        <h3>{{ job.role }}</h3>
+        <p class="company">{{ job | employer }}</p>
+        {% if job.summary %}<p class="summary">{{ job.summary }}</p>{% endif %}
+      </article>
+{% endmacro %}
+<main>
+  <nav class="tools"><a href="/">cd ~</a><button type="button" onclick="print()">Print or save as PDF</button></nav>
+  <header>
+    <h1 class="name">{{ profile.name | signature | safe }}</h1>
+    <p class="role">{{ profile.role }}, {{ profile.location }}</p>
+    <p class="bio">{{ profile.bio | join(" ") }}</p>
+  </header>
+  <div class="story">
+    <section><h2>Career</h2>
+      {% for job in profile.career %}{{ entry(job) }}{% endfor %}</section>
+    <section><h2>Education</h2>
+      {% for job in profile.education %}{{ entry(job) }}{% endfor %}</section>
+    <section class="projects"><h2>Side projects</h2><ul>
+      {% for p in profile.projects %}<li><a href="{{ p.url }}">{{ p.name }}</a> <span>{{ p.summary }}</span></li>
+      {% endfor %}</ul></section>
+  </div>
+  <div class="facts">
+    <section class="contact"><h2>Contact</h2><ul>
+      {% for l in profile.links %}<li><a href="{{ l.url }}">{{ l.url | bareUrl }}</a></li>
+      {% endfor %}</ul></section>
+    {% for s in profile.skills %}<section><h2>{{ s.name }}</h2><p>{{ s.items | join(", ") }}</p></section>
+    {% endfor %}<section><h2>Spoken</h2><p>{{ profile.spoken | join(", ") }}</p></section>
+    <section><h2>Off screen</h2><p>{{ profile.hobbies | join(", ") }}</p></section>
+  </div>
+</main>

@@ -1,0 +1,134 @@
+.terminal {
+  --gutter: max(18px, calc(50% - 460px));
+
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  font: 16px/1.65 var(--mono);
+
+  main {
+    flex: 1;
+    overflow-y: auto;
+    padding: clamp(20px, 4vw, 44px) var(--gutter) 12px;
+  }
+
+  p,
+  ol {
+    font: inherit;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .name {
+    margin-bottom: 28px;
+  }
+
+  .cmd {
+    font-weight: 700;
+    margin: 20px 0 4px;
+  }
+
+  .out {
+    color: var(--dim);
+    overflow-wrap: anywhere;
+
+    b {
+      color: var(--ink);
+      font-weight: 700;
+    }
+  }
+
+  li {
+    padding-left: 5ch;
+    text-indent: -5ch;
+  }
+
+  .files a {
+    display: inline-block;
+    margin-right: 1ch;
+  }
+
+  .indent {
+    padding-left: 5ch;
+  }
+
+  form:not([hidden]) {
+    display: flex;
+    gap: 1ch;
+    align-items: center;
+    margin-top: 16px;
+    font-weight: 700;
+  }
+
+  input {
+    flex: 1;
+    min-height: 44px;
+    font: inherit;
+    font-size: 16px;
+    color: inherit;
+    background: none;
+    border: 0;
+    outline: 0;
+    caret-color: var(--link);
+  }
+}
+
+.chips {
+  flex: none;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 10px var(--gutter);
+
+  button {
+    flex: none;
+    min-height: 44px;
+    padding: 0 14px;
+    font: inherit;
+    font-size: 14px;
+    color: var(--ink);
+    background: var(--chip);
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--near);
+      color: #fff;
+    }
+  }
+}
+
+.skyline {
+  flex: none;
+  display: block;
+  width: 100%;
+  height: clamp(48px, 10vw, 120px);
+}
+
+@media (max-width: 560px) {
+  .terminal {
+    font-size: 14px;
+  }
+}
+
+@media print {
+  .terminal {
+    height: auto;
+    font-size: 10pt;
+
+    main {
+      overflow: visible;
+      padding: 0;
+    }
+
+    form:not([hidden]) {
+      display: none;
+    }
+  }
+
+  .chips {
+    display: none;
+  }
+}

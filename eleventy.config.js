@@ -1,35 +1,44 @@
-import * as sass from "sass"
-import fs from "fs"
-import eleventyNavigationPlugin from "@11ty/eleventy-navigation"
+import * as sass from 'sass'
+import fs from 'fs'
 
-export default function(eleventyConfig) {
-    // Passthrough copy for static assets
-    eleventyConfig.addPassthroughCopy({"public": "."})
+const FONTS = 'node_modules/@fontsource-variable'
 
-    // Compile SCSS before build
-    eleventyConfig.on("eleventy.before", ({ dir, runMode, outputMode }) => {
-        // Define input source folder
-        eleventyConfig.setInputDirectory("content")
-        
-        // Clean output folder
-        fs.rmSync('_site', { recursive: true, force: true })
+export default function (eleventyConfig) {
+  eleventyConfig.addPassthroughCopy({
+    public: '.',
+    [`${FONTS}/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2`]: 'fonts/jetbrains-mono.woff2',
+    [`${FONTS}/jetbrains-mono/LICENSE`]: 'fonts/jetbrains-mono-OFL.txt',
+  })
 
-        // Create CSS directory
-        fs.mkdirSync('_site/css', { recursive: true })
+  eleventyConfig.on('eleventy.before', () => {
+    fs.rmSync('_site', { recursive: true, force: true })
+    fs.mkdirSync('_site/css', { recursive: true })
+    const { css } = sass.compile('./_styles/styles.scss', { style: 'compressed' })
+    fs.writeFileSync('./_site/css/styles.css', css)
+  })
 
-        // Compile SCSS
-        const result = sass.compile('./_styles/styles.scss', { style: 'compressed' })
-        fs.writeFileSync('./_site/css/styles.css', result.css)
-    })
+  eleventyConfig.addWatchTarget('_styles')
+  eleventyConfig.addWatchTarget('public')
 
-    // Watch SCSS source files for changes
-    eleventyConfig.addWatchTarget("_styles")
+  // JSON that is safe inside a <script> element.
+  eleventyConfig.addFilter('jsonScript', value => JSON.stringify(value).replace(/</g, '\\u003c'))
+  eleventyConfig.addFilter('employer', job => job.client ? `${job.company}, for ${job.client}` : job.company)
+  eleventyConfig.addFilter('bareUrl', url => url.replace(/^https:\/\/(www\.)?|\/$/g, ''))
+  // Highlights the letters of "dba" in the name, like the 0xdba.dev logo: [D]orian [Ba]yart.
+  eleventyConfig.addFilter('signature', name => {
+    const letters = [...'dba']
+    return [...name].map(c => c.toLowerCase() === letters[0] ? (letters.shift(), `<b>${c}</b>`) : c).join('')
+  })
+  eleventyConfig.addFilter('person', p => ({
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: p.name,
+    jobTitle: p.role,
+    worksFor: { '@type': 'Organization', name: p.career[0].company },
+    address: p.location,
+    url: p.url,
+    sameAs: p.links.map(link => link.url),
+  }))
 
-    // Wath public folder for changes
-    eleventyConfig.addWatchTarget("public")
-
-    // Add Navigation Plugin
-    eleventyConfig.addPlugin(eleventyNavigationPlugin)
-
-    return eleventyConfig
+  return { dir: { input: 'content', includes: '../_includes', data: '../_data' } }
 }

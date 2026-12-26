@@ -1,0 +1,33 @@
+---
+layout: default.njk
+eleventyComputed:
+  title: '{{ profile.name }}, {{ profile.role }}'
+bodyClass: terminal
+---
+<main id="screen">
+  <h1 class="name">{{ profile.name | signature | safe }}</h1>
+  <p class="cmd">$ pwd</p>
+  <p class="out">{{ profile.path }}</p>
+  <p class="cmd">$ whoami</p>
+  <div class="out">
+    <p><b>{{ profile.role }}</b> in {{ profile.location }}</p>
+    {% for line in profile.bio %}<p>{{ line }}</p>{% endfor %}
+  </div>
+  <p class="cmd">$ git log --oneline</p>
+  <ol class="out">
+    {% for job in profile.career %}<li><b>{{ job.from }}</b> {{ job.role }} at {{ job.company }}</li>
+    {% endfor %}
+  </ol>
+  <p class="cmd">$ ls</p>
+  <p class="out files"><a href="/cv/">cv/</a> <a href="/man/">man/</a> {% for p in profile.projects %}<a href="{{ p.url }}">{{ p.id }}</a> {% endfor %}</p>
+  <div id="log" role="log"></div>
+  <form id="prompt" hidden>
+    <label for="cli">$</label>
+    <input id="cli" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type help" aria-label="Command">
+  </form>
+</main>
+<div id="chips" class="chips"></div>
+{% include "skyline.njk" %}
+<script type="application/json" id="profile">{{ profile | jsonScript | safe }}</script>
+<script src="/js/terminal.js" defer></script>
+<script type="application/ld+json">{{ profile | person | jsonScript | safe }}</script>

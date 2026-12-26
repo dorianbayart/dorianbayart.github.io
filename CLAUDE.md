@@ -4,7 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is a personal portfolio website built with Eleventy (11ty) static site generator, hosted on GitHub Pages. The site uses Nunjucks templates, SCSS for styling, and AlpineJS for client-side interactivity.
+Personal site of Dorian Bayart: an interactive terminal (`/`), a printable resume (`/cv/`) and a manual page (`/man/`). Built with Eleventy, hosted on GitHub Pages.
+
+**All content lives in `_data/profile.json`.** Never write a job, a skill, a project or a link directly in a template or in the JavaScript.
 
 ## Build Commands
 
@@ -23,67 +25,18 @@ Note: The site requires Node.js version specified in `.nvmrc`.
 
 ## Architecture
 
-### Static Site Generation Flow
+- **`_data/profile.json`**: the only source of content, available as `profile` in every template
+- **`content/`**: one template per page, plus the sitemap and a redirect from the former `/about/`
+- **`_includes/`**: `default.njk` (HTML head and layout) and `skyline.njk`
+- **`_styles/`**: SCSS, one partial per page plus `_base.scss`, compiled by the `eleventy.before` hook in `eleventy.config.js`
+- **`public/`**: copied as is to the site root (`js/terminal.js`, icons, Google Search Console file)
+- **`_save/`**: archive of the former site, not published
 
-1. **Pre-build phase** (`eleventy.before` hook in [eleventy.config.js](eleventy.config.js)):
-   - Cleans the `_site` output directory
-   - Compiles `_styles/styles.scss` → `_site/css/styles.css` (compressed)
-   - Copies static assets from `public/` to `_site/`
+In `public/js/terminal.js`, a command is an entry of `commands` that returns the lines to print. Its button and its place in `help` come from there.
 
-2. **Build phase**:
-   - Processes markdown content from `content/` directory (set as input directory)
-   - Renders Nunjucks templates from `_includes/`
-   - Applies layouts and includes navigation data
-   - Outputs HTML to `_site/`
+No third-party request: fonts are self-hosted and there is no analytics. Pixelbasel (titles) is in `public/fonts/`, JetBrains Mono comes from its `@fontsource-variable` package. Both are under the SIL Open Font License, whose text is served next to them.
 
-3. **Watch targets**: Changes to `_styles/` and `public/` trigger rebuilds
-
-### Directory Structure
-
-- **`content/`** - Markdown source files with frontmatter (layout, navigation metadata)
-- **`_includes/`** - Nunjucks template files:
-  - `default.njk` - Base HTML layout (includes nav, footer, Alpine/FontAwesome)
-  - `homepage.njk`, `about.njk`, `post.njk`, `gallery.njk`, `tumblr.njk` - Page-specific layouts
-  - `nav.njk`, `footer.njk`, `social.njk` - Reusable components
-- **`_styles/`** - SCSS modules:
-  - `styles.scss` - Main entry point that imports all other modules
-  - Individual modules: `variables.scss`, `main.scss`, `nav.scss`, `homepage.scss`, `utils.scss`
-- **`public/`** - Static assets (images, etc.) copied directly to output root
-- **`_site/`** - Generated output directory (git-ignored)
-
-### Key Dependencies
-
-- **@11ty/eleventy** - Static site generator (ES modules configuration)
-- **@11ty/eleventy-navigation** - Plugin for hierarchical navigation (used in frontmatter)
-- **sass** - SCSS compilation (programmatic API, not CLI)
-- **AlpineJS** (CDN) - Reactive JavaScript framework for UI interactions
-- **Font Awesome** (CDN) - Icon library
-
-## Content Creation
-
-To add a new page:
-
-1. Create a markdown file in `content/` with frontmatter:
-```yaml
----
-layout: default  # or homepage, about, post, gallery
-lang: en-US
-eleventyNavigation:
-  key: unique-key
-  title: Display Title
-  order: 1  # Navigation order
----
-```
-
-2. Create a custom layout in `_includes/` if needed (must extend `default.njk`)
-
-## Styling
-
-The SCSS architecture uses modular files imported into `styles.scss`. To add styles:
-
-1. Edit existing module files in `_styles/` (e.g., `main.scss` for general styles)
-2. Or create a new `.scss` file and import it in `styles.scss`
-3. The `eleventy.before` hook automatically compiles SCSS before each build
+The resume must print on one A4 page, from light and dark mode.
 
 ## Deployment
 
@@ -102,7 +55,5 @@ The site deploys to GitHub Pages automatically via GitHub Actions ([.github/work
 
 ## Special Files
 
-- **`.eleventyignore`** - Files/directories excluded from Eleventy processing
 - **`.nojekyll`** - Tells GitHub Pages not to process the site with Jekyll
-- **`sitemap.xml`** - Static sitemap file
-- **`googlee5d2cf5a8d20cedf.html`** - Google Search Console verification
+- **`public/googlee5d2cf5a8d20cedf.html`** - Google Search Console verification

@@ -4,12 +4,17 @@ Personal website and portfolio built with Eleventy.
 
 **Live site:** [dorianbayart.github.io](https://dorianbayart.github.io)
 
-## Tech Stack
+## Content
 
-- **[Eleventy](https://www.11ty.dev/)** - Static site generator
-- **[Nunjucks](https://mozilla.github.io/nunjucks/)** - Templating
-- **[Sass](https://sass-lang.com/)** - CSS preprocessing
-- **[AlpineJS](https://alpinejs.dev/)** - Lightweight JavaScript framework
+Everything the site says lives in one file: [`_data/profile.json`](_data/profile.json). The three pages are only layouts:
+
+| Page | Template |
+|---|---|
+| `/` interactive terminal | `content/index.njk`, `public/js/terminal.js` |
+| `/cv/` printable resume | `content/cv.njk` |
+| `/man/` manual page | `content/man.njk` |
+
+Built with [Eleventy](https://www.11ty.dev/), Nunjucks and [Sass](https://sass-lang.com/). Fonts are self-hosted.
 
 ## Development
 

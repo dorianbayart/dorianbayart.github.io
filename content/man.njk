@@ -1,0 +1,26 @@
+---
+layout: default.njk
+eleventyComputed:
+  title: 'dorian(7), the manual page of {{ profile.name }}'
+bodyClass: man
+---
+<main>
+  <p class="home"><a href="/">cd ~</a></p>
+  <p class="bar"><span>DORIAN(7)</span><span>Rennes Programmer's Manual</span><span>DORIAN(7)</span></p>
+  <h1 class="name">{{ profile.name | signature | safe }}</h1>
+  <section><h2>NAME</h2><p>dorian - {{ profile.role }} in {{ profile.location }}</p></section>
+  <section><h2>SYNOPSIS</h2><p><b>dorian</b> <span>[<b>--web</b>]</span> <span>[<b>--apps</b>]</span> <span>[<b>--games</b>]</span> <span>[<b>--agents</b>]</span> <u>idea</u></p></section>
+  <section><h2>DESCRIPTION</h2>{% for line in profile.bio %}<p>{{ line }}</p>{% endfor %}</section>
+  <section><h2>OPTIONS</h2><dl>
+    {% for s in profile.skills %}<dt>--{{ s.id }}</dt><dd>{{ s.items | join(", ") }}</dd>
+    {% endfor %}<dt>--spoken</dt><dd>{{ profile.spoken | join(", ") }}</dd>
+  </dl></section>
+  <section><h2>HISTORY</h2><dl>
+    {% for job in profile.career.concat(profile.education) %}<dt>{{ job.from }} {{ job.role }}, {{ job | employer }}</dt>{% if job.summary %}<dd>{{ job.summary }}</dd>{% endif %}
+    {% endfor %}</dl></section>
+  <section><h2>FILES</h2><dl>
+    {% for p in profile.projects %}<dt><a href="{{ p.url }}">~/projects/{{ p.id }}</a></dt><dd>{{ p.summary }}</dd>
+    {% endfor %}</dl></section>
+  <section><h2>BUGS</h2><p>Starts new side projects at night. Known workarounds: {{ profile.hobbies | join(", ") | lower }}.</p></section>
+  <section><h2>SEE ALSO</h2><p><a href="/">sh(1)</a>, <a href="/cv/">cv(7)</a>{% for l in profile.links %}, <a href="{{ l.url }}">{{ l.name }}</a>{% endfor %}</p></section>
+</main>

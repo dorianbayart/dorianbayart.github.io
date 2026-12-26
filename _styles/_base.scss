@@ -1,0 +1,96 @@
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/jetbrains-mono.woff2') format('woff2');
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Pixelbasel;
+  src: url('/fonts/pixelbasel.woff2') format('woff2');
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  --mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+  --sans: system-ui, Roboto, Ubuntu, 'Open Sans', 'Helvetica Neue', sans-serif;
+  --pixel: Pixelbasel, ui-monospace, Consolas, monospace;
+  --bg: light-dark(#fcfefc, #0b0c0a);
+  --ink: light-dark(#22201c, #f2efe9);
+  --dim: light-dark(#625d55, #b3ada3);
+  --link: light-dark(#8a4b08, #fdc081);
+  --chip: light-dark(#f3ebe1, #26211b);
+  --line: light-dark(#d9d2c8, #3a352e);
+  --far: light-dark(#eee0cf, #231c14);
+  --near: light-dark(#6b3d0c, #8f5a22);
+}
+
+*,
+::before,
+::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-variant-ligatures: none;
+}
+
+.home {
+  font-family: var(--mono);
+  margin: 0 0 32px;
+}
+
+a {
+  color: var(--link);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+}
+
+// Pixelbasel is drawn on a 16px grid: only multiples of 16px stay sharp.
+.name {
+  font: 400 48px/1 var(--pixel);
+  letter-spacing: 0.02em;
+  margin: 0;
+
+  b {
+    font-weight: 400;
+    color: var(--link);
+  }
+
+  @media (min-width: 480px) {
+    font-size: 64px;
+  }
+
+  @media (min-width: 900px) {
+    font-size: 80px;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 16mm;
+  }
+
+  :root {
+    color-scheme: light;
+    --bg: #fff;
+  }
+
+  .home {
+    display: none;
+  }
+
+  a {
+    text-decoration: none;
+  }
+}

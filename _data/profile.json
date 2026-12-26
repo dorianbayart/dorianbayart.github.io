@@ -1,0 +1,42 @@
+{
+  "name": "Dorian Bayart",
+  "role": "Lead Software Engineer",
+  "location": "Rennes, France",
+  "path": "/europe/france/rennes",
+  "url": "https://dorianbayart.github.io",
+  "bio": [
+    "Curious by default. I learn by building, now with AI agents.",
+    "Software by day, my own apps and pixel games by night."
+  ],
+  "career": [
+    { "from": 2022, "role": "Lead Software Engineer", "company": "BBright Hexaglobe" },
+    { "from": 2018, "to": 2022, "role": "Front-End Developer", "company": "Evidian (Atos)", "summary": "Identity management in the cloud: UX and UI design, Angular, continuous integration." },
+    { "from": 2015, "to": 2018, "role": "Full Stack Developer", "company": "Alten", "client": "Société Générale", "summary": "Online banking for more than 12 million users: web services in Java, front end, releases." },
+    { "from": 2012, "to": 2015, "role": "Developer and Scrum Master", "company": "Capgemini", "client": "ERDF (now Enedis)", "summary": "The information system behind the Linky smart meter, and a team of more than 12 people." }
+  ],
+  "education": [
+    { "from": 2009, "to": 2012, "role": "Engineer / Master's Degree", "company": "ENSICAEN", "summary": "Electronic and applied physics." }
+  ],
+  "skills": [
+    { "id": "languages", "name": "Languages", "items": ["JavaScript", "TypeScript", "Bash"] },
+    { "id": "web", "name": "Web", "items": ["Angular", "Node.js", "PixiJS", "PWA"] },
+    { "id": "tools", "name": "Tools", "items": ["Docker", "Git", "Jenkins", "GitHub Actions"] },
+    { "id": "learning", "name": "Learning", "items": ["AI Agents & MCP", "Blockchain", "Three.js"] }
+  ],
+  "spoken": ["French (native)", "English (professional)", "German (basic)"],
+  "hobbies": ["Photography", "Traveling", "Music", "Athletics", "Handball"],
+  "projects": [
+    { "id": "entre-nous", "name": "Entre Nous", "url": "https://entrenous.0xdba.dev", "summary": "End-to-end encrypted clipboard shared across all your devices" },
+    { "id": "brasseur", "name": "Brasseur", "url": "https://brasseur.0xdba.dev", "summary": "Homebrew updates on autopilot from the macOS menu bar" },
+    { "id": "pixel-survivor", "name": "Pixel Survivor", "url": "https://games.0xdba.dev/pixel-survivor/", "summary": "Survivor-like dungeon crawler, coming soon to Steam" },
+    { "id": "pixel-surge", "name": "Pixel Surge", "url": "https://0xdba.itch.io/pixel-surge", "summary": "Rogue-lite auto-clicker with quick runs, on itch.io" },
+    { "id": "pixel-fortress", "name": "Pixel Fortress", "url": "https://dorianbayart.github.io/pixel-fortress/", "summary": "Auto-battler strategy game with base building" }
+  ],
+  "links": [
+    { "name": "0xdba.dev", "url": "https://0xdba.dev" },
+    { "name": "GitHub", "url": "https://github.com/dorianbayart" },
+    { "name": "LinkedIn", "url": "https://www.linkedin.com/in/dorianbayart" },
+    { "name": "X", "url": "https://x.com/dorianbayart" },
+    { "name": "Telegram", "url": "https://t.me/dorianbayart" }
+  ]
+}
